@@ -260,7 +260,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get getStarted => 'Aan de slag';
 
   @override
-  String get startJourney => 'Start je reis';
+  String get startJourney => 'Start de reis';
 
   @override
   String get personalizeJourney => 'Help ons je reis te personaliseren';
@@ -1271,7 +1271,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get sleepDuration => 'Slaapduur';
 
   @override
-  String get noSleepData => 'Geen slaapgegevens opgenomen';
+  String get noSleepData => 'Nog geen slaap geregistreerd';
 
   @override
   String get noSleepDataYet => 'Nog geen slaapgegevens';
@@ -2016,4 +2016,166 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get exitAppConfirmation =>
       'Are you sure you want to leave this amazing platform?';
+
+  @override
+  String get appearance => 'Weergave';
+
+  @override
+  String get personalInformation => 'Persoonlijke gegevens';
+
+  @override
+  String get goals => 'Doelen';
+
+  @override
+  String get bmiTitle => 'Lichaamsmetrieken';
+
+  @override
+  String get enableAlarm => 'Alarm inschakelen';
+
+  @override
+  String get alarmTime => 'Alarmtijd';
+
+  @override
+  String get alarmBefore => 'Eerder wekken';
+
+  @override
+  String get trackingEnabled => 'Automatische tracking ingeschakeld';
+
+  @override
+  String minutesShort(String count) {
+    return '$count min';
+  }
+
+  @override
+  String hello(String name) {
+    return 'Hallo, $name!';
+  }
+
+  @override
+  String get todaysMetrics => 'Metrieken van vandaag';
+
+  @override
+  String get vitals => 'Vitaliteitswaarden';
+
+  @override
+  String get recentActivity => 'Recente activiteit';
+
+  @override
+  String sleepGoalHint(String hours) {
+    return 'Doel: $hours u';
+  }
+
+  @override
+  String get allyAi => 'Ally AI';
+
+  @override
+  String get allyAiTagline => 'Gezondheidsinzichten op verzoek';
+
+  @override
+  String get aiConsentTitle => 'Gezondheidsinzichten activeren';
+
+  @override
+  String get aiConsentBody =>
+      'Om inzichten te genereren, wordt een compacte samenvatting van je lokale gegevens (stappen, water, slaapduur, calorieën, gewogsregistraties) verzonden naar de AI-lly-backend van Vertex op Firebase en verwerkt door het geconfigureerde AI-model. Er draait niets op de achtergrond — inzichten worden alleen op verzoek gemaakt. Resultaten zijn informatief, geen medisch advies.';
+
+  @override
+  String get aiConsentAccept => 'Activeren';
+
+  @override
+  String get aiConsentDecline => 'Niet nu';
+
+  @override
+  String get aiInsightActivity => 'Activiteitsinzicht';
+
+  @override
+  String get aiInsightSleep => 'Slaapinzicht';
+
+  @override
+  String get aiInsightOverview => 'Dagoverzicht';
+
+  @override
+  String get aiRequestLabel => 'Aangepaste vraag';
+
+  @override
+  String get aiInputHint => 'Vraag je gegevens';
+
+  @override
+  String get aiNotMedicalAdvice =>
+      'Inzichten zijn informatief — geen medisch advies.';
+
+  @override
+  String get aiProcessing => 'Gegevens analyseren…';
+
+  @override
+  String aiModelMeta(String model, int remaining) {
+    return 'model $model · vandaag nog $remaining verzoeken';
+  }
+
+  @override
+  String get aiWelcome =>
+      'Hallo! Ik ben Ally AI. Stel mij al je vragen over je gezondheid en gewoontes.';
+
+  @override
+  String get aiMessageHint => 'Bericht aan Ally AI';
+
+  @override
+  String get aiSend => 'Versturen';
+
+  @override
+  String get aiErrorUnauthenticated =>
+      'Log in of ga verder als gast om Ally AI te gebruiken.';
+
+  @override
+  String get aiErrorInvalidArgument =>
+      'Controleer je bericht en probeer het opnieuw.';
+
+  @override
+  String get aiErrorRateLimit =>
+      'Je hebt het dagelijkse AI-verzoekslimiet bereikt. Probeer het later opnieuw.';
+
+  @override
+  String get aiErrorUnavailable =>
+      'Ally AI is tijdelijk niet beschikbaar. Probeer het opnieuw.';
+
+  @override
+  String get aiErrorGeneric =>
+      'Er is een probleem bij het verbinden met Ally AI. Probeer het opnieuw.';
+
+  @override
+  String aiGuestLimitHint(int remaining) {
+    return 'Vandaag nog $remaining verzoeken over';
+  }
+
+  @override
+  String get chooseUnitsTitle => 'Kies je eenheden';
+
+  @override
+  String get chooseUnitsSubtitle => 'Selecteer je favoriete meetsysteem';
+
+  @override
+  String get metricUnits => 'Metrisch';
+
+  @override
+  String get imperialUnits => 'Imperial';
+
+  @override
+  String get onboardWeightTitle => 'Wat is je gewicht?';
+
+  @override
+  String get onboardWeightSubtitle => 'Help ons je reis te personaliseren';
+
+  @override
+  String get onboardHeightTitle => 'Wat is je lengte?';
+
+  @override
+  String get onboardHeightSubtitle => 'We berekenen je ideale metrieken';
+
+  @override
+  String get onboardAgeTitle => 'Hoe oud ben je?';
+
+  @override
+  String get onboardAgeSubtitle => 'Laten we je perfecte gezondheidsplan maken';
+
+  @override
+  String get yearsUnit => 'jaar';
 }

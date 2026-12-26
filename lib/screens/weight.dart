@@ -1,7 +1,18 @@
+// weight.dart
+//
+// © 2026 Vertex Corporation
+// ─────────────────────────────────────────────────────────────────────────────
+// Weight tracking. Conversion logic and history storage are unchanged; deltas
+// use the semantic success color for loss and error tone for gain — always
+// paired with a sign, never color alone.
+
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../providers/health.dart';
+
+import '../design_system/design_system.dart';
 import '../l10n/app_localizations.dart';
+import '../providers/health.dart';
 import '../utils/converter.dart';
 
 class WeightScreen extends StatefulWidget {
@@ -12,290 +23,178 @@ class WeightScreen extends StatefulWidget {
 }
 
 class _WeightScreenState extends State<WeightScreen> {
-  @override
-  void initState() {
-    super.initState();
-  }
-
   void _showUpdateWeightDialog() {
     final TextEditingController weightController = TextEditingController();
+    final l10n = AppLocalizations.of(context)!;
 
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (BuildContext dialogContext) {
-        return Padding(
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.of(dialogContext).viewInsets.bottom,
+    AllySheet.show(
+      context,
+      title: l10n.updateWeight,
+      icon: Icons.monitor_weight_rounded,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AllyTextField(
+            controller: weightController,
+            autofocus: true,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            hint:
+                Provider.of<HealthProvider>(context, listen: false).units ==
+                    'imperial'
+                ? l10n.enterWeightLbs
+                : l10n.enterWeightKg,
           ),
-          child: Container(
-            margin: const EdgeInsets.all(16),
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: Theme.of(context).scaffoldBackgroundColor,
-              borderRadius: BorderRadius.circular(24),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF81C784).withValues(alpha:0.15),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(Icons.monitor_weight, color: Color(0xFF81C784), size: 32),
+          const SizedBox(height: AllySpacing.xl),
+          Row(
+            children: [
+              Expanded(
+                child: AllyButton(
+                  label: l10n.cancel,
+                  kind: AllyButtonKind.ghost,
+                  small: true,
+                  onPressed: () => Navigator.pop(context),
                 ),
-                const SizedBox(height: 16),
-                Text(
-                  AppLocalizations.of(context)!.updateWeight,
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
+              ),
+              Expanded(
+                child: AllyButton(
+                  label: l10n.save,
+                  small: true,
+                  onPressed: () {
+                    final weight = double.tryParse(weightController.text);
+                    if (weight != null && weight > 0) {
+                      // Convert to kg if imperial
+                      final units = Provider.of<HealthProvider>(
+                        context,
+                        listen: false,
+                      ).units;
+                      final weightInKg = units == 'imperial'
+                          ? UnitConverter.lbsToKg(weight)
+                          : weight;
+                      Provider.of<HealthProvider>(
+                        context,
+                        listen: false,
+                      ).updateWeight(weightInKg);
+                      Navigator.pop(context);
+                    }
+                  },
                 ),
-                const SizedBox(height: 24),
-                TextField(
-                  controller: weightController,
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  autofocus: true,
-                  decoration: InputDecoration(
-                    hintText: Provider.of<HealthProvider>(context, listen: false).units == 'imperial' ? AppLocalizations.of(context)!.enterWeightLbs : AppLocalizations.of(context)!.enterWeightKg,
-                    filled: true,
-                    fillColor: Theme.of(context).cardColor,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide.none,
-                    ),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-                  ),
-                ),
-                const SizedBox(height: 24),
-                Row(
-                  children: [
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () => Navigator.pop(dialogContext),
-                        child: Container(
-                          padding: const EdgeInsets.all(16),
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: Colors.grey[300]!),
-                          ),
-                          child: Text(
-                            AppLocalizations.of(context)!.cancel,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.grey,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () {
-                          final weight = double.tryParse(weightController.text);
-                          if (weight != null && weight > 0) {
-                            // Convert to kg if imperial
-                            final units = Provider.of<HealthProvider>(context, listen: false).units;
-                            final weightInKg = units == 'imperial'
-                                ? UnitConverter.lbsToKg(weight)
-                                : weight;
-                            Provider.of<HealthProvider>(context, listen: false)
-                                .updateWeight(weightInKg);
-                            Navigator.pop(dialogContext);
-                          }
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.all(16),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF81C784),
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          child: Text(
-                            AppLocalizations.of(context)!.save,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
-        );
-      },
+        ],
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final ThemeData theme = Theme.of(context);
+    final ColorScheme scheme = theme.colorScheme;
+    final AllySemanticPalette semantics = context.allySemantics;
+    final weightColor = semantics.weight;
+
     final healthProvider = Provider.of<HealthProvider>(context);
     final healthData = healthProvider.healthData;
     final currentWeight = healthData.currentWeight;
     final goalWeight = healthData.goalWeight;
-    final startWeight = currentWeight; // No history yet
-    
-    final progress = goalWeight > 0 ? (startWeight - currentWeight).abs() / (startWeight - goalWeight).abs() : 0.0;
-    
+
+    final bool hasWeight = currentWeight > 0;
+
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.chevron_left_rounded, color: Theme.of(context).iconTheme.color, size: 32),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Text(AppLocalizations.of(context)!.weight, style: TextStyle(color: Theme.of(context).textTheme.bodyLarge?.color, fontWeight: FontWeight.bold)),
-      ),
+      appBar: AllyAppBar(title: l10n.weight),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(20.0),
+          padding: const EdgeInsets.all(AllySpacing.xl),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Hero(
-                tag: 'weight_card',
-                child: Material(
-                  color: Colors.transparent,
-                  child: Container(
-                    padding: const EdgeInsets.all(24),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF81C784),
-                      borderRadius: BorderRadius.circular(24),
-                      boxShadow: [BoxShadow(color: const Color(0xFF81C784).withValues(alpha:0.3), blurRadius: 20, offset: const Offset(0, 10))],
+              // ── Current weight ──────────────────────────────────────────
+              AllyCard(
+                padding: const EdgeInsets.all(AllySpacing.xxl),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: AllyDimensions.iconChip,
+                          height: AllyDimensions.iconChip,
+                          decoration: BoxDecoration(
+                            color: weightColor.withValues(alpha: 0.14),
+                            borderRadius: AllyRadius.smAll,
+                          ),
+                          child: Icon(
+                            Icons.monitor_weight_rounded,
+                            color: weightColor,
+                            size: AllyDimensions.iconSm,
+                          ),
+                        ),
+                        const Spacer(),
+                        AllyButton(
+                          label: l10n.editGoal,
+                          kind: AllyButtonKind.ghost,
+                          small: true,
+                          expanded: false,
+                          onPressed: _showUpdateWeightDialog,
+                        ),
+                      ],
                     ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        AppLocalizations.of(context)!.currentWeight,
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: Colors.white70,
-                          fontWeight: FontWeight.w500,
-                        ),
+                    const SizedBox(height: AllySpacing.xl),
+                    Text(
+                      hasWeight
+                          ? UnitConverter.formatWeight(
+                              currentWeight,
+                              healthProvider.units,
+                            )
+                          : '—',
+                      style: AllyTypography.metric(
+                        size: 56,
+                        color: scheme.onSurface,
+                        weight: FontWeight.w700,
                       ),
-                      const SizedBox(height: 12),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: LinearProgressIndicator(
-                          value: progress.clamp(0.0, 1.0),
-                          minHeight: 12,
-                          backgroundColor: Colors.white70,
-                          valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
-                        ),
+                    ),
+                    const SizedBox(height: AllySpacing.sm),
+                    Text(
+                      goalWeight > 0
+                          ? '${l10n.goalWeight}: ${UnitConverter.formatWeight(goalWeight, healthProvider.units)}'
+                          : l10n.noWeightHistory,
+                      style: AllyTypography.body(
+                        size: 15,
+                        color: scheme.onSurfaceVariant,
                       ),
-                      const SizedBox(height: 16),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Expanded(
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Text(
-                                  healthProvider.units == 'imperial'
-                                      ? UnitConverter.kgToLbs(currentWeight).toStringAsFixed(1)
-                                      : currentWeight.toStringAsFixed(1),
-                                  style: const TextStyle(
-                                    fontSize: 64,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white,
-                                    height: 1,
-                                  ),
-                                ),
-                                const SizedBox(width: 12),
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 8),
-                                  child: Text(
-                                    healthProvider.units == 'imperial'
-                                        ? AppLocalizations.of(context)!.ofValueUnit(UnitConverter.kgToLbs(goalWeight).toStringAsFixed(1), 'lbs')
-                                        : AppLocalizations.of(context)!.ofValueUnit(goalWeight.toStringAsFixed(1), 'kg'),
-                                    style: const TextStyle(
-                                      fontSize: 24,
-                                      color: Colors.white70,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          GestureDetector(
-                            onTap: _showUpdateWeightDialog,
-                            child: Container(
-                              padding: const EdgeInsets.all(12),
-                              decoration: BoxDecoration(
-                                color: Colors.white70,
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Icon(
-                                Icons.edit, color: Colors.white),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: AllySpacing.section),
+
+              // ── History ──────────────────────────────────────────────────
+              AllySectionHeader(title: l10n.weightHistory),
+              const SizedBox(height: AllySpacing.lg),
+
+              // Trend of the recorded entries (real data only, ≥2 points).
+              if (healthData.weightHistory.length >= 2) ...[
+                AllyCard(
+                  padding: const EdgeInsets.all(AllySpacing.lg),
+                  child: SizedBox(
+                    height: 150,
+                    child: _WeightTrendChart(
+                      entries: healthData.weightHistory,
+                      accent: weightColor,
+                    ),
                   ),
                 ),
-                ),
-              ),
-              const SizedBox(height: 32),
-              Text(
-                AppLocalizations.of(context)!.weightHistory,
-                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 16),
+                const SizedBox(height: AllySpacing.md),
+              ],
+
               Expanded(
                 child: healthData.weightHistory.isEmpty
-                    ? Container(
-                        padding: const EdgeInsets.all(40),
-                        decoration: BoxDecoration(
-                          color: Colors.transparent,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.show_chart_rounded,
-                                size: 80,
-                                color: Colors.grey[300],
-                              ),
-                              const SizedBox(height: 16),
-                              Text(
-                                AppLocalizations.of(context)!.noWeightHistory,
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.grey[400],
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                'Start tracking your weight progress',
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  color: Colors.grey[400],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+                    ? AllyEmptyState(
+                        icon: Icons.show_chart_rounded,
+                        title: l10n.noWeightHistory,
+                        message: l10n.personalizeHealthGoals,
                       )
                     : ListView.builder(
                         itemCount: healthData.weightHistory.length,
@@ -305,69 +204,93 @@ class _WeightScreenState extends State<WeightScreen> {
                           final dateStr = entry['date'] as String;
                           final date = DateTime.parse(dateStr);
 
-                          final timeStr = '${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}';
+                          final timeStr =
+                              '${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}';
+
+                          final bool isLoss =
+                              index < healthData.weightHistory.length - 1 &&
+                              (weight -
+                                      (healthData.weightHistory[index +
+                                              1]['weight']
+                                          as double)) <
+                                  0;
+                          final bool hasDelta =
+                              index < healthData.weightHistory.length - 1;
 
                           return Container(
-                            margin: const EdgeInsets.only(bottom: 12),
-                            padding: const EdgeInsets.all(16),
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(16),
-                              boxShadow: const [
-                                BoxShadow(color: Colors.black12, blurRadius: 10, offset: Offset(0, 2)),
-                              ],
+                            margin: const EdgeInsets.only(
+                              bottom: AllySpacing.md,
                             ),
-                            child: Row(
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.all(12),
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFF81C784).withValues(alpha:0.15),
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                  child: const Icon(
-                                    Icons.monitor_weight,
-                                    color: Color(0xFF81C784),
-                                    size: 24,
-                                  ),
-                                ),
-                                const SizedBox(width: 16),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        UnitConverter.formatWeight(weight, healthProvider.units),
-                                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                                      ),
-                                      Text(
-                                        timeStr,
-                                        style: TextStyle(fontSize: 13, color: Colors.grey[600]),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                if (index < healthData.weightHistory.length - 1)
+                            child: AllyCard(
+                              child: Row(
+                                children: [
                                   Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                                    decoration: BoxDecoration(
-                                      color: (weight - (healthData.weightHistory[index + 1]['weight'] as double)) < 0
-                                          ? Colors.green.withValues(alpha:0.15)
-                                          : Colors.red.withValues(alpha:0.15),
-                                      borderRadius: BorderRadius.circular(8),
+                                    padding: const EdgeInsets.all(
+                                      AllySpacing.md,
                                     ),
-                                    child: Text(
-                                      '${(weight - (healthData.weightHistory[index + 1]['weight'] as double)) > 0 ? '+' : ''}${(weight - (healthData.weightHistory[index + 1]['weight'] as double)).toStringAsFixed(1)}',
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.bold,
-                                        color: (weight - (healthData.weightHistory[index + 1]['weight'] as double)) < 0
-                                            ? Colors.green
-                                            : Colors.red,
+                                    decoration: BoxDecoration(
+                                      color: weightColor.withValues(
+                                        alpha: 0.12,
                                       ),
+                                      borderRadius: AllyRadius.smAll,
+                                    ),
+                                    child: Icon(
+                                      Icons.monitor_weight_rounded,
+                                      color: weightColor,
+                                      size: AllyDimensions.iconSm,
                                     ),
                                   ),
-                              ],
+                                  const SizedBox(width: AllySpacing.lg),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          UnitConverter.formatWeight(
+                                            weight,
+                                            healthProvider.units,
+                                          ),
+                                          style: AllyTypography.label(
+                                            size: 16,
+                                            color: scheme.onSurface,
+                                          ),
+                                        ),
+                                        Text(
+                                          timeStr,
+                                          style: AllyTypography.caption(
+                                            color: scheme.onSurfaceVariant,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  if (hasDelta)
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: AllySpacing.md,
+                                        vertical: 6,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color:
+                                            (isLoss
+                                                    ? semantics.success
+                                                    : semantics.error)
+                                                .withValues(alpha: 0.12),
+                                        borderRadius: AllyRadius.smAll,
+                                      ),
+                                      child: Text(
+                                        '${(weight - (healthData.weightHistory[index + 1]['weight'] as double)) > 0 ? '+' : ''}${(weight - (healthData.weightHistory[index + 1]['weight'] as double)).toStringAsFixed(1)}',
+                                        style: AllyTypography.label(
+                                          size: 13,
+                                          color: isLoss
+                                              ? semantics.success
+                                              : semantics.error,
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
                             ),
                           );
                         },
@@ -377,6 +300,72 @@ class _WeightScreenState extends State<WeightScreen> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Smooth line chart over the recorded weight entries (oldest → newest).
+class _WeightTrendChart extends StatelessWidget {
+  final List<Map<String, dynamic>> entries;
+  final Color accent;
+
+  const _WeightTrendChart({required this.entries, required this.accent});
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final ColorScheme scheme = theme.colorScheme;
+
+    // Entries are stored newest-first; charts read oldest → newest.
+    final List<double> values = [
+      for (final entry in entries.reversed) entry['weight'] as double,
+    ];
+
+    final double minY = values.reduce((a, b) => a < b ? a : b);
+    final double maxY = values.reduce((a, b) => a > b ? a : b);
+    final double pad = ((maxY - minY) * 0.2).clamp(0.5, 4.0);
+
+    return LineChart(
+      LineChartData(
+        minY: minY - pad,
+        maxY: maxY + pad,
+        lineTouchData: const LineTouchData(enabled: true),
+        gridData: FlGridData(
+          show: true,
+          drawVerticalLine: false,
+          horizontalInterval: (maxY - minY) / 2 <= 0 ? 1 : (maxY - minY) / 2,
+          getDrawingHorizontalLine: (value) =>
+              FlLine(color: scheme.outlineVariant, strokeWidth: 1),
+        ),
+        titlesData: const FlTitlesData(show: false),
+        borderData: FlBorderData(show: false),
+        lineBarsData: [
+          LineChartBarData(
+            spots: [
+              for (int i = 0; i < values.length; i++)
+                FlSpot(i.toDouble(), values[i]),
+            ],
+            isCurved: true,
+            curveSmoothness: 0.25,
+            barWidth: 2.2,
+            color: accent,
+            dotData: const FlDotData(show: false),
+            belowBarData: BarAreaData(
+              show: true,
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  accent.withValues(alpha: 0.10),
+                  accent.withValues(alpha: 0.0),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+      duration: const Duration(milliseconds: 350),
+      curve: Curves.easeOutCubic,
     );
   }
 }

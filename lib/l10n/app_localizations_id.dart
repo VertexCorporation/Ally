@@ -260,7 +260,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get getStarted => 'Mulai Sekarang';
 
   @override
-  String get startJourney => 'Mulai Perjalanan';
+  String get startJourney => 'Mulai perjalanan';
 
   @override
   String get personalizeJourney =>
@@ -1276,7 +1276,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get sleepDuration => 'Durasi Tidur';
 
   @override
-  String get noSleepData => 'Tidak ada data tidur tercatat';
+  String get noSleepData => 'Belum ada data tidur';
 
   @override
   String get noSleepDataYet => 'Belum ada data tidur';
@@ -2025,4 +2025,167 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get exitAppConfirmation =>
       'Apakah Anda yakin ingin meninggalkan platform yang luar biasa ini?';
+
+  @override
+  String get appearance => 'Tampilan';
+
+  @override
+  String get personalInformation => 'Informasi pribadi';
+
+  @override
+  String get goals => 'Target';
+
+  @override
+  String get bmiTitle => 'Metrik tubuh';
+
+  @override
+  String get enableAlarm => 'Aktifkan alarm';
+
+  @override
+  String get alarmTime => 'Waktu alarm';
+
+  @override
+  String get alarmBefore => 'Bangunkan sebelum';
+
+  @override
+  String get trackingEnabled => 'Pelacakan otomatis diaktifkan';
+
+  @override
+  String minutesShort(String count) {
+    return '$count mnt';
+  }
+
+  @override
+  String hello(String name) {
+    return 'Halo, $name!';
+  }
+
+  @override
+  String get todaysMetrics => 'Metrik hari ini';
+
+  @override
+  String get vitals => 'Tanda vital';
+
+  @override
+  String get recentActivity => 'Aktivitas terbaru';
+
+  @override
+  String sleepGoalHint(String hours) {
+    return 'Target: $hours jam';
+  }
+
+  @override
+  String get allyAi => 'Ally AI';
+
+  @override
+  String get allyAiTagline => 'Wawasan kesehatan sesuai permintaan';
+
+  @override
+  String get aiConsentTitle => 'Aktifkan wawasan kesehatan';
+
+  @override
+  String get aiConsentBody =>
+      'Untuk menghasilkan wawasan, ringkasan ringkas data lokal Anda (langkah, air, durasi tidur, kalori, catatan berat) dikirim ke backend AI-lly Vertex di Firebase dan diproses oleh model AI yang dikonfigurasi. Tidak ada yang berjalan di latar belakang — wawasan hanya dibuat saat Anda memintanya. Hasil bersifat informatif, bukan nasihat medis.';
+
+  @override
+  String get aiConsentAccept => 'Aktifkan';
+
+  @override
+  String get aiConsentDecline => 'Nanti';
+
+  @override
+  String get aiInsightActivity => 'Wawasan aktivitas';
+
+  @override
+  String get aiInsightSleep => 'Wawasan tidur';
+
+  @override
+  String get aiInsightOverview => 'Ringkasan harian';
+
+  @override
+  String get aiRequestLabel => 'Permintaan khusus';
+
+  @override
+  String get aiInputHint => 'Tanyakan tentang datamu';
+
+  @override
+  String get aiNotMedicalAdvice =>
+      'Wawasan bersifat informatif — bukan nasihat medis.';
+
+  @override
+  String get aiProcessing => 'Menganalisis data…';
+
+  @override
+  String aiModelMeta(String model, int remaining) {
+    return 'model $model · sisa $remaining permintaan hari ini';
+  }
+
+  @override
+  String get aiWelcome =>
+      'Halo! Saya Ally AI. Tanyakan apa saja tentang kesehatan dan kebiasaanmu.';
+
+  @override
+  String get aiMessageHint => 'Pesan untuk Ally AI';
+
+  @override
+  String get aiSend => 'Kirim';
+
+  @override
+  String get aiErrorUnauthenticated =>
+      'Masuk atau lanjutkan sebagai tamu untuk menggunakan Ally AI.';
+
+  @override
+  String get aiErrorInvalidArgument => 'Periksa pesanmu dan coba lagi.';
+
+  @override
+  String get aiErrorRateLimit =>
+      'Kamu telah mencapai batas permintaan AI hari ini. Coba lagi nanti.';
+
+  @override
+  String get aiErrorUnavailable =>
+      'Ally AI sementara tidak tersedia. Coba lagi.';
+
+  @override
+  String get aiErrorGeneric =>
+      'Terjadi masalah saat menghubungi Ally AI. Coba lagi.';
+
+  @override
+  String aiGuestLimitHint(int remaining) {
+    return 'Sisa $remaining permintaan hari ini';
+  }
+
+  @override
+  String get chooseUnitsTitle => 'Pilih satuanmu';
+
+  @override
+  String get chooseUnitsSubtitle =>
+      'Pilih sistem pengukuran yang kamu inginkan';
+
+  @override
+  String get metricUnits => 'Metrik';
+
+  @override
+  String get imperialUnits => 'Imperial';
+
+  @override
+  String get onboardWeightTitle => 'Berapa berat badanmu?';
+
+  @override
+  String get onboardWeightSubtitle =>
+      'Bantu kami mempersonalisasi perjalananmu';
+
+  @override
+  String get onboardHeightTitle => 'Berapa tinggimu?';
+
+  @override
+  String get onboardHeightSubtitle => 'Kami akan menghitung metrik idemu';
+
+  @override
+  String get onboardAgeTitle => 'Berapa usiamu?';
+
+  @override
+  String get onboardAgeSubtitle => 'Mari buat rencana kesehatan yang sempurna';
+
+  @override
+  String get yearsUnit => 'tahun';
 }
