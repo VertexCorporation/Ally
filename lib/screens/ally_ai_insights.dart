@@ -112,8 +112,8 @@ class _AllyAiInsightsScreenState extends State<AllyAiInsightsScreen> {
         return {
           'stepsToday': healthData.currentSteps,
           'stepsGoal': healthData.stepsGoal,
-          'waterGlassesToday': healthData.waterGlasses,
-          'waterGoal': healthData.waterGoal,
+          'waterMlToday': healthData.waterMl,
+          'waterGoalMl': healthData.waterGoalMl,
           'caloriesToday': healthData.caloriesConsumed,
           'caloriesGoal': healthData.caloriesGoal,
           'sleepHours': healthData.sleepHours,

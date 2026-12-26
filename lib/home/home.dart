@@ -768,8 +768,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                   ),
                   _MetricGridCard(
                     title: l10n.water,
-                    value: UnitConverter.formatWater(
-                      healthData.waterGlasses,
+                    value: UnitConverter.formatWaterMl(
+                      healthData.waterMl,
                       provider.units,
                     ),
                     icon: Icons.water_drop_rounded,

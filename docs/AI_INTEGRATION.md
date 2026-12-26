@@ -12,7 +12,7 @@ This document describes the mobile-side contract for the private AI-lly Firebase
 
 ## Client service
 
-Use `AllyAiService` from `lib/services/ally_ai_service.dart`:
+Open the **Ally AI** card on the home screen to access the insights surface in `lib/screens/ally_ai_insights.dart`. It calls `AllyAiService` from `lib/services/ally_ai_service.dart`.
 
 ```dart
 final ai = AllyAiService();
@@ -29,7 +29,7 @@ The service targets `europe-west1`, matching the Vertex Firebase Functions conve
 Ally's AI surface is **not a chatbot**. The AI must never initiate contact, greet, ask questions, or make small talk. The in-app "Ally AI" screen is an insights surface:
 
 - Insights are generated **only on explicit user action** ("Generate" buttons or a user-submitted query).
-- Requests are wrapped in a terse, non-conversational instruction template (see `AllyAiService.buildInsightRequest`) so outputs stay structured, and the template explicitly forbids greetings and questions.
+- Requests are wrapped in a terse, non-conversational instruction template (see `AllyAiPrompts.buildInsightRequest`) so outputs stay structured, and the template explicitly forbids greetings and questions.
 - Outputs are presented as structured insight cards with a type label, timestamp and model metadata — no chat bubbles, no assistant persona, no unsolicited pushes.
 
 ## Consent and data boundaries
@@ -40,6 +40,7 @@ Health-related requests include a compact local summary (today's steps, water, s
 - The consent screen states exactly what is sent (the local summary above), where it is processed (Vertex's AI-lly backend on Firebase, which forwards to the configured provider), and that outputs are not medical advice.
 - Declining keeps every other feature fully functional; AI insights simply stay locked.
 
+
 ## Authentication and authorization
 
 - The caller must already have a Firebase Auth session. If guest access is intended, the app's existing guest flow must establish an anonymous Firebase session first.
@@ -49,4 +50,14 @@ Health-related requests include a compact local summary (today's steps, water, s
 
 ## Error handling
 
-`AllyAiException` exposes a stable code and safe, user-presentable message. UI code should show the message, retain the user's draft on failure, and avoid logging message content or provider responses. Localized UI strings should be added when the chat interface is implemented.
+`AllyAiException` exposes a stable code and safe, user-presentable message. UI code should show the message, retain the user's draft on failure, and avoid logging message content or provider responses. The insights interface uses localized error messages.
+
+## Backend prerequisite
+
+The AI-lly backend has been merged, but the client will only work after that backend is deployed to the correct Firebase project, `OPENROUTER_API_KEY` is set as a Firebase secret, and both required model parameters (`AI_GUEST_MODEL` and `AI_REGISTERED_MODEL`) are configured.
+
+Do not point production users at an unconfigured backend. Model selection and data handling must be reviewed before sending personal or health-related information.
+
+## Error handling
+
+`AllyAiException` exposes a stable code and safe, user-presentable message. UI code should show the message, retain the user's draft on failure, and avoid logging message content or provider responses.

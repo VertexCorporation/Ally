@@ -32,7 +32,7 @@ class _WaterScreenState extends State<WaterScreen> {
     final healthProvider = Provider.of<HealthProvider>(context, listen: false);
     final l10n = AppLocalizations.of(context)!;
     final isImperial = healthProvider.units == 'imperial';
-    final currentGoalMl = healthProvider.healthData.waterGoal * 250;
+    final currentGoalMl = healthProvider.healthData.waterGoalMl;
 
     final displayGoal = isImperial
         ? UnitConverter.mlToOz(currentGoalMl).round()
@@ -136,18 +136,18 @@ class _WaterScreenState extends State<WaterScreen> {
             builder: (context, healthProvider, _) {
               final healthData = healthProvider.healthData;
               final isImperial = healthProvider.units == 'imperial';
-              final dailyGoal = healthData.waterGoal;
-              final glassesConsumed = healthData.waterGlasses;
+              final dailyGoal = healthData.waterGoalMl;
+              final consumedMl = healthData.waterMl;
 
               final displayConsumed = isImperial
-                  ? UnitConverter.mlToOz(glassesConsumed * 250).round()
-                  : glassesConsumed * 250;
+                  ? UnitConverter.mlToOz(consumedMl).round()
+                  : consumedMl;
               final displayGoalValue = isImperial
-                  ? UnitConverter.mlToOz(dailyGoal * 250).round()
-                  : dailyGoal * 250;
+                  ? UnitConverter.mlToOz(dailyGoal).round()
+                  : dailyGoal;
               final unit = isImperial ? 'oz' : 'ml';
 
-              final progress = (glassesConsumed / dailyGoal).clamp(0.0, 1.0);
+              final progress = dailyGoal > 0 ? (consumedMl / dailyGoal).clamp(0.0, 1.0) : 0.0;
 
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
