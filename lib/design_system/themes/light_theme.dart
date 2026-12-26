@@ -11,6 +11,8 @@ import 'theme_base.dart';
 abstract final class LightTheme {
   static const AllyTokenBundle tokens = AllyTokenBundle(
     brightness: Brightness.light,
+    primary: AllyBrandColors.lightPrimary,
+    onPrimary: AllyBrandColors.lightOnPrimary,
     background: VertexLightColors.background,
     surface: VertexLightColors.surface,
     elevatedSurface: VertexLightColors.elevatedSurface,

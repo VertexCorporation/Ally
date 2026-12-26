@@ -95,6 +95,7 @@ flutter:
     - assets/images/
     - assets/audio/
     - assets/branding/
+    - assets/fonts/
 
 flutter_native_splash:
   color: "#F8F9FA"

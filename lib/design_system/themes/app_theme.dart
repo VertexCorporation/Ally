@@ -4,8 +4,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Theme dispatcher for the whole application.
 //
-//   'light'  → Vertex light
-//   'dark'   → Vertex dark
+//   'light'  → Ally light
+//   'dark'   → Ally dark
 //   'system' → follows the OS brightness (kept as a persisted preference)
 //   anything else → legacy custom theme (love, nature, grayscale, …). These
 //   existing user themes are preserved and adapted into the new component
@@ -15,13 +15,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../theme.dart';
+import '../tokens/colors.dart';
 import '../extensions/color_invert.dart';
 import 'theme_base.dart';
 import 'dark_theme.dart';
 import 'light_theme.dart';
 
 abstract final class AppTheme {
-  /// Theme identifiers that map to the Vertex identity.
+  /// Theme identifiers that map to Ally's blue identity.
   static const String light = 'light';
   static const String dark = 'dark';
   static const String system = 'system';
@@ -79,8 +80,8 @@ abstract final class AppTheme {
     );
     final bool isDark = brightness == Brightness.dark;
     final Color navColor = isDark
-        ? const Color(0xFF0F0F10)
-        : const Color(0xFFF8F9FA);
+        ? VertexDarkColors.background
+        : VertexLightColors.background;
     return SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
@@ -117,6 +118,10 @@ abstract final class AppTheme {
         brightness: _legacyIsDark(themeName)
             ? Brightness.dark
             : Brightness.light,
+        primary: textPrimary,
+        onPrimary: _legacyIsDark(themeName)
+            ? const Color(0xFF0F0F10)
+            : Colors.white,
         background: colors.background,
         surface: colors.secondaryColor,
         elevatedSurface: colors.quaternaryColor,

@@ -89,7 +89,7 @@ class _AllyNavButton extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     final ColorScheme scheme = theme.colorScheme;
     final Color iconColor = selected
-        ? scheme.onSurface
+        ? scheme.primary
         : scheme.onSurfaceVariant;
 
     return Semantics(
@@ -114,7 +114,7 @@ class _AllyNavButton extends StatelessWidget {
             ),
             decoration: BoxDecoration(
               color: selected
-                  ? scheme.onSurface.withValues(alpha: 0.08)
+                  ? scheme.primary.withValues(alpha: 0.14)
                   : Colors.transparent,
               borderRadius: AllyRadius.pill,
             ),

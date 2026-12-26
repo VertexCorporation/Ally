@@ -4,9 +4,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // ThemeExtension carrying Ally's semantic + health palette.
 //
-// Standard ColorScheme slots are fully wired to the monochrome Vertex
-// foundation, so this extension only exists for colors Material has no slot
-// for: status colors and per-metric health accents. Access it via
+// Standard ColorScheme slots carry Ally's blue identity, so this extension
+// only exists for colors Material has no slot for: status colors and per-metric
+// health accents. Access it via
 // `context.allySemantics` (extension in this file).
 
 import 'package:flutter/material.dart';

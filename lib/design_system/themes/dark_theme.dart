@@ -11,6 +11,8 @@ import 'theme_base.dart';
 abstract final class DarkTheme {
   static const AllyTokenBundle tokens = AllyTokenBundle(
     brightness: Brightness.dark,
+    primary: AllyBrandColors.darkPrimary,
+    onPrimary: AllyBrandColors.darkOnPrimary,
     background: VertexDarkColors.background,
     surface: VertexDarkColors.surface,
     elevatedSurface: VertexDarkColors.elevatedSurface,

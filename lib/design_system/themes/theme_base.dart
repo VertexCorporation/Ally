@@ -18,6 +18,8 @@ import 'ally_semantics.dart';
 class AllyTokenBundle {
   const AllyTokenBundle({
     required this.brightness,
+    required this.primary,
+    required this.onPrimary,
     required this.background,
     required this.surface,
     required this.elevatedSurface,
@@ -30,6 +32,8 @@ class AllyTokenBundle {
   });
 
   final Brightness brightness;
+  final Color primary;
+  final Color onPrimary;
   final Color background;
   final Color surface;
   final Color elevatedSurface;
@@ -50,11 +54,9 @@ abstract final class AllyThemeBase {
 
     final ColorScheme scheme = ColorScheme(
       brightness: t.brightness,
-      // The "primary" of this design language is the ink itself: near-black in
-      // light mode, near-white in dark mode. Primary actions are monochrome.
-      primary: t.textPrimary,
-      onPrimary: isDark ? const Color(0xFF0F0F10) : const Color(0xFFFFFFFF),
-      primaryContainer: t.hoverSurface,
+      primary: t.primary,
+      onPrimary: t.onPrimary,
+      primaryContainer: t.primary.withValues(alpha: isDark ? 0.22 : 0.12),
       onPrimaryContainer: t.textPrimary,
       secondary: t.textSecondary,
       onSecondary: isDark ? const Color(0xFF0F0F10) : const Color(0xFFFFFFFF),
@@ -147,7 +149,7 @@ abstract final class AllyThemeBase {
       // ── Buttons ──────────────────────────────────────────────────────────
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: t.textPrimary,
+          backgroundColor: scheme.primary,
           foregroundColor: scheme.onPrimary,
           disabledBackgroundColor: t.border,
           disabledForegroundColor: t.textMuted,
@@ -180,7 +182,7 @@ abstract final class AllyThemeBase {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: t.textPrimary,
+          backgroundColor: scheme.primary,
           foregroundColor: scheme.onPrimary,
           minimumSize: const Size(64, AllyDimensions.buttonHeight),
           padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -189,7 +191,7 @@ abstract final class AllyThemeBase {
         ),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
-        backgroundColor: t.textPrimary,
+        backgroundColor: scheme.primary,
         foregroundColor: scheme.onPrimary,
         elevation: 0,
         shape: RoundedRectangleBorder(borderRadius: AllyRadius.mdAll),
@@ -223,7 +225,7 @@ abstract final class AllyThemeBase {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: AllyRadius.smAll,
-          borderSide: BorderSide(color: t.textPrimary, width: 1.4),
+          borderSide: BorderSide(color: scheme.primary, width: 1.4),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: AllyRadius.smAll,
@@ -236,9 +238,9 @@ abstract final class AllyThemeBase {
       ),
 
       textSelectionTheme: TextSelectionThemeData(
-        cursorColor: t.textPrimary,
-        selectionColor: t.textPrimary.withValues(alpha: 0.18),
-        selectionHandleColor: t.textPrimary,
+        cursorColor: scheme.primary,
+        selectionColor: scheme.primary.withValues(alpha: 0.24),
+        selectionHandleColor: scheme.primary,
       ),
 
       // ── Dividers, lists, chips ───────────────────────────────────────────
@@ -291,7 +293,7 @@ abstract final class AllyThemeBase {
         }),
         trackColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.disabled)) return t.hoverSurface;
-          if (states.contains(WidgetState.selected)) return t.textPrimary;
+          if (states.contains(WidgetState.selected)) return scheme.primary;
           return t.border;
         }),
         trackOutlineColor: WidgetStateProperty.resolveWith(
@@ -300,7 +302,7 @@ abstract final class AllyThemeBase {
       ),
       checkboxTheme: CheckboxThemeData(
         fillColor: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) return t.textPrimary;
+          if (states.contains(WidgetState.selected)) return scheme.primary;
           return Colors.transparent;
         }),
         checkColor: WidgetStateProperty.all(scheme.onPrimary),
@@ -309,18 +311,18 @@ abstract final class AllyThemeBase {
       ),
       radioTheme: RadioThemeData(
         fillColor: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) return t.textPrimary;
+          if (states.contains(WidgetState.selected)) return scheme.primary;
           return t.borderStrong;
         }),
       ),
       sliderTheme: SliderThemeData(
-        activeTrackColor: t.textPrimary,
+        activeTrackColor: scheme.primary,
         inactiveTrackColor: t.border,
-        thumbColor: t.textPrimary,
-        overlayColor: t.textPrimary.withValues(alpha: 0.08),
+        thumbColor: scheme.primary,
+        overlayColor: scheme.primary.withValues(alpha: 0.12),
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
-        color: t.textPrimary,
+        color: scheme.primary,
         linearTrackColor: t.border,
         circularTrackColor: t.border,
         refreshBackgroundColor: t.elevatedSurface,

@@ -4,39 +4,45 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Central color tokens for the Ally design language.
 //
-// Vertex provides the monochrome foundation ("quiet authority"); Ally keeps a
-// small set of restrained semantic accents for health information. Colors are
-// never decorative: semantic colors communicate health-related state and are
-// always paired with an icon or label so status is not conveyed by color alone.
+// Ally's blue-and-white identity anchors the interface, while semantic colors
+// communicate health-related state alongside an icon or label.
 
 import 'package:flutter/material.dart';
 
-/// Monochrome foundation tokens, light variant — matched to the
-/// vertexishere.com design system.
+/// Blue-tinted light surfaces for the Ally interface.
 abstract final class VertexLightColors {
-  static const Color background = Color(0xFFFAFAF9);
-  static const Color surface = Color(0xFFF1F1EE);
-  static const Color elevatedSurface = Color(0xFFFAFAF9);
-  static const Color hoverSurface = Color(0xFFEAEAE6);
-  static const Color textPrimary = Color(0xFF1A1B1E);
-  static const Color textSecondary = Color(0xFF6B6E76);
-  static const Color textMuted = Color(0xFF9A9DA4);
-  static const Color border = Color(0xFFE3E3DF);
-  static const Color borderStrong = Color(0xFFD2D2CE);
+  static const Color background = Color(0xFFD9EBFA);
+  static const Color surface = Color(0xFFEAF5FD);
+  static const Color elevatedSurface = Color(0xFFEAF5FD);
+  static const Color hoverSurface = Color(0xFFC7E2F7);
+  static const Color textPrimary = Color(0xFF102A43);
+  static const Color textSecondary = Color(0xFF284E6B);
+  static const Color textMuted = Color(0xFF365D7A);
+  static const Color border = Color(0xFFB2D3EB);
+  static const Color borderStrong = Color(0xFF8FB9D8);
 }
 
-/// Monochrome foundation tokens, dark variant — matched to the
-/// vertexishere.com design system.
+/// Deep blue dark surfaces with distinct elevation levels.
 abstract final class VertexDarkColors {
-  static const Color background = Color(0xFF0E1013);
-  static const Color surface = Color(0xFF15171B);
-  static const Color elevatedSurface = Color(0xFF1B1E23);
-  static const Color hoverSurface = Color(0xFF1B1E23);
+  static const Color background = Color(0xFF10283D);
+  static const Color surface = Color(0xFF173B56);
+  static const Color elevatedSurface = Color(0xFF1E4969);
+  static const Color hoverSurface = Color(0xFF285B7D);
   static const Color textPrimary = Color(0xFFEDEEEF);
-  static const Color textSecondary = Color(0xFF8A8D96);
-  static const Color textMuted = Color(0xFF5F626A);
-  static const Color border = Color(0xFF262932);
-  static const Color borderStrong = Color(0xFF31353D);
+  static const Color textSecondary = Color(0xFFC8E0F2);
+  static const Color textMuted = Color(0xFFA4C5DD);
+  static const Color border = Color(0xFF315875);
+  static const Color borderStrong = Color(0xFF477899);
+}
+
+/// The supplied logo blue, paired with Vertex's dark ink for readable actions.
+abstract final class AllyBrandColors {
+  static const Color blue = Color(0xFF328EDB);
+  static const Color actionInk = Color(0xFF0E1013);
+  static const Color lightPrimary = blue;
+  static const Color lightOnPrimary = actionInk;
+  static const Color darkPrimary = blue;
+  static const Color darkOnPrimary = actionInk;
 }
 
 /// Semantic status colors, shared by both themes and always distinguishable.
@@ -44,45 +50,42 @@ abstract final class AllySemanticColors {
   static const Color success = Color(0xFF3FB68B);
   static const Color warning = Color(0xFFD9A03F);
   static const Color error = Color(0xFFE5654E);
-  static const Color info = Color(0xFF7FA8C9);
+  static const Color info = AllyBrandColors.blue;
 }
 
-/// Restrained accents for health metrics.
-///
-/// Each metric keeps its meaningful hue but stays desaturated and controlled
-/// so cards remain part of one coherent, monochrome-first interface.
+/// Logo-blue shades for health metrics; status colors remain semantic.
 abstract final class AllyHealthColors {
-  /// Heart rate — restrained red.
-  static const Color heartRateLight = Color(0xFFC05B50);
-  static const Color heartRateDark = Color(0xFFE5654E);
+  /// Heart rate.
+  static const Color heartRateLight = Color(0xFF246FA8);
+  static const Color heartRateDark = Color(0xFF7CB8E0);
 
-  /// Sleep — restrained purple.
-  static const Color sleepLight = Color(0xFF7B6CA8);
-  static const Color sleepDark = Color(0xFFA094D0);
+  /// Sleep.
+  static const Color sleepLight = Color(0xFF4B87B3);
+  static const Color sleepDark = Color(0xFF91C4E4);
 
-  /// Hydration — restrained blue.
-  static const Color waterLight = Color(0xFF4E8CB8);
-  static const Color waterDark = Color(0xFF7FA8C9);
+  /// Hydration.
+  static const Color waterLight = AllyBrandColors.blue;
+  static const Color waterDark = Color(0xFF65ACE2);
 
-  /// Nutrition — restrained amber.
-  static const Color nutritionLight = Color(0xFFC08A3E);
-  static const Color nutritionDark = Color(0xFFD9A03F);
+  /// Nutrition.
+  static const Color nutritionLight = Color(0xFF397EAF);
+  static const Color nutritionDark = Color(0xFF78B4D9);
 
-  /// Exercise / activity — restrained green.
-  static const Color activityLight = Color(0xFF3F8F6B);
-  static const Color activityDark = Color(0xFF3FB68B);
+  /// Exercise / activity.
+  static const Color activityLight = Color(0xFF2A78B3);
+  static const Color activityDark = Color(0xFF57A0D0);
 
-  /// Steps / movement — restrained steel blue.
-  static const Color stepsLight = Color(0xFF4E7FA6);
-  static const Color stepsDark = Color(0xFF6E9BC0);
+  /// Steps / movement.
+  static const Color stepsLight = Color(0xFF347CB4);
+  static const Color stepsDark = Color(0xFF78B6E8);
 
-  /// Weight — restrained teal-green.
-  static const Color weightLight = Color(0xFF4C8A6E);
-  static const Color weightDark = Color(0xFF57A57F);
+  /// Weight.
+  static const Color weightLight = Color(0xFF538EB5);
+  static const Color weightDark = Color(0xFF8ABEE0);
 
-  /// Ally AI — the product's own voice; neutral graphite.
-  static const Color aiLight = Color(0xFF59616C);
-  static const Color aiDark = Color(0xFFACACAC);
+  /// Ally AI.
+  static const Color aiLight = Color(0xFF526F82);
+  static const Color aiDark = Color(0xFFC0D8E6);
 }
 
 /// Convenience resolution of health accents for a brightness.
@@ -129,18 +132,18 @@ enum AllyHealthAccent {
 
 /// Mid-tone accents usable in `const` contexts (static widget trees, legacy
 /// helpers that have no theme access). They are tuned to stay legible on both
-/// the light and dark Vertex surfaces.
+/// Ally's light and dark surfaces.
 abstract final class AllyUniversalAccents {
-  static const Color exercise = Color(0xFFC05B50);
-  static const Color rest = Color(0xFF5E8FB5);
+  static const Color exercise = Color(0xFF246FA8);
+  static const Color rest = Color(0xFF5CA1D0);
   static const Color done = Color(0xFF3F8F6B);
   static const Color warn = Color(0xFFC08A3E);
-  static const Color energy = Color(0xFF7B6CA8);
-  static const Color info = Color(0xFF5E8FB5);
+  static const Color energy = Color(0xFF548FBB);
+  static const Color info = AllyBrandColors.blue;
   static const Color danger = Color(0xFFE5654E);
-  static const Color steps = Color(0xFF4E7FA6);
-  static const Color sleep = Color(0xFF7B6CA8);
-  static const Color water = Color(0xFF4E8CB8);
-  static const Color nutrition = Color(0xFFC08A3E);
-  static const Color weight = Color(0xFF4C8A6E);
+  static const Color steps = Color(0xFF347CB4);
+  static const Color sleep = Color(0xFF4B87B3);
+  static const Color water = AllyBrandColors.blue;
+  static const Color nutrition = Color(0xFF397EAF);
+  static const Color weight = Color(0xFF538EB5);
 }
